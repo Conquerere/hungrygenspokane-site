@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- HungryGen Spokane sitemap. List only built, indexable, canonical URLs (trailing slash).
+     Never list 404.html or redirected URLs. Updated Nov 29, 2026 (lastmod added; update lastmod when a page's content changes). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://hungrygenspokane.com/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://hungrygenspokane.com/new/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://hungrygenspokane.com/who-we-are/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://hungrygenspokane.com/connect-groups/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://hungrygenspokane.com/get-involved/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://hungrygenspokane.com/kids/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://hungrygenspokane.com/building/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://hungrygenspokane.com/faq/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://hungrygenspokane.com/events/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://hungrygenspokane.com/events/sunday-service/</loc><lastmod>2026-11-29</lastmod></url>
+</urlset>

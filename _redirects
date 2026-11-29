@@ -1,0 +1,186 @@
+# HungryGen Spokane — Cloudflare Pages _redirects
+# Canonical file: site root. A copy also lives in docs/redirects/_redirects.
+# Pages reads this file from the upload/build output root (next to index.html).
+# Docs: https://developers.cloudflare.com/pages/configuration/redirects/
+#        https://developers.cloudflare.com/pages/configuration/serving-pages/
+#
+# Limits: 2,000 static + 100 dynamic redirects (2,100 total); 1,000 characters
+# per rule. Status codes Pages supports: 301, 302, 303, 307, 308. A 200
+# rewrite (proxy) is allowed only to a relative URL on this site — we do not
+# use 200 here. Domain-level / host matching is NOT supported in this file.
+# Splats use a single * and :splat; placeholders look like :name.
+#
+# Status policy:
+#   301 — permanent page moves and aliases.
+#   302 — short links to external services so destinations can be retargeted.
+#         The live WordPress site used Pretty Links 307; 302 is the practical
+#         equivalent for these GET links.
+#
+# Trailing slashes / folder pages: Frontend ships folder/index.html
+# (about/index.html, events/sunday-service/index.html, …). Pages serves
+# /about/ from about/index.html and normalizes /about → /about/ and
+# /about/index.html → /about/ (see Serving Pages). Do NOT add /about →
+# /about/ or /events → /events/ rules, and do NOT 200-rewrite to *.html
+# files — those conflict with or duplicate Pages’ own HTML handling.
+#
+# Pages follows redirects even if a file exists at the source path, but do
+# not also ship a give/, calendar/, or ecfu/ folder.
+#
+# Domain-level http/www redirects do NOT work in this file. Configure them
+# in the Cloudflare dashboard instead:
+#   Always Use HTTPS (SSL/TLS > Edge Certificates) for http → https
+#   Redirect Rule, template “Redirect from WWW to root”, 301, preserve
+#   query string — or a Bulk Redirect — for www → apex
+# nginx fallback (docs/redirects/nginx.conf) still handles http/www itself
+# if the site is ever served from the campus server.
+
+# ---------------------------------------------------------------------------
+# Short links (302). Both slash and no-slash, no chains.
+# ---------------------------------------------------------------------------
+# /calendar used to 302 to the Google Calendar embed, which is outdated
+# (Site Lead, Nov 11, 2026). It now 302s to the on-site events list.
+# Relative destination on purpose; 302 so it can be retargeted later.
+/calendar   /events/  302
+/calendar/  /events/  302
+/give       https://hungrygenspokane.churchcenter.com/giving  302
+/give/      https://hungrygenspokane.churchcenter.com/giving  302
+/ecfu       https://hungrygenspokane.churchcenter.com/people/forms/1042521  302
+/ecfu/      https://hungrygenspokane.churchcenter.com/people/forms/1042521  302
+
+# ---------------------------------------------------------------------------
+# Permanent page moves and aliases (301)
+# ---------------------------------------------------------------------------
+# Prayerline was removed; send the old short link home (not to Church Center).
+/prayer     /events/  302
+/prayer/    /events/  302
+
+# Live Events archive canonical wrongly pointed at /event/, which 404s.
+# /event is not a content folder, so this is not a trailing-slash rule.
+/event      /events/  301
+/event/     /events/  301
+
+# One-off and renamed event permalinks (exact live paths) -> events archive.
+# Live mec-events-sitemap.xml (Nov 11, 2026) lists exactly these four plus
+# /events/ and /events/sunday-service/. Removed or renamed per Elijah, Nov 11:
+#   corporate-night-prayer -> now "Friday Prayer Night" (no own page)
+#   serve-team-party       -> removed
+#   evangelism-outreach    -> past outreach permalink; do not hardcode a replacement date
+# Dated ?occurrence= URLs (e.g. ?occurrence=2026-12-19) match these path
+# rules; Pages ignores the query string when matching.
+/events/hungrygen-spokane-church-anniversary    /events/  301
+/events/hungrygen-spokane-church-anniversary/   /events/  301
+/events/corporate-night-prayer                  /events/  301
+/events/corporate-night-prayer/                 /events/  301
+/events/serve-team-party                        /events/  301
+/events/serve-team-party/                       /events/  301
+/events/evangelism-outreach                     /events/  301
+/events/evangelism-outreach/                    /events/  301
+
+# /serve previously 301ed to /events/serve-team-party/, which now 301s to
+# /events/. Point /serve at the final destination to avoid a chain.
+/serve      /events/  301
+/serve/     /events/  301
+
+# Keep /sunday on the Sunday Service permalink (same target as today).
+# Frontend should ship events/sunday-service/index.html so this is not a 404.
+/sunday     /events/sunday-service/  301
+/sunday/    /events/sunday-service/  301
+
+
+# Overhaul aliases (SEO spec 2.3, Nov 26, 2026)
+/about      /who-we-are/  301
+/about/     /who-we-are/  301
+/visit      /new/  301
+/visit/     /new/  301
+/contact    /who-we-are/  301
+/contact/   /who-we-are/  301
+/ministries   /get-involved/  301
+/ministries/  /get-involved/  301
+/watch      /  301
+/watch/     /  301
+/kids-zone    /kids/  301
+/kids-zone/   /kids/  301
+/events/all-team-leaders-meeting    /events/  301
+/events/all-team-leaders-meeting/   /events/  301
+
+/home       /  301
+/home/      /  301
+/homepage   /  301
+/homepage/  /  301
+
+# Former Yoast sitemap URLs, in case they were submitted to Search Console.
+/sitemap_index.xml  /sitemap.xml  301
+/wp-sitemap.xml     /sitemap.xml  301
+/page-sitemap.xml        /sitemap.xml  301
+/mec-events-sitemap.xml  /sitemap.xml  301
+
+# ---------------------------------------------------------------------------
+# Launch additions (Nov 29, 2026): every URL the old WordPress site exposed,
+# from the WXR export + Yoast sitemaps + live probes. See
+# /workspace/hungrygen-launch/old-urls.md.
+# ---------------------------------------------------------------------------
+# Old MEC single-event pages (in Yoast mec-events-sitemap or once live)
+/events/school-of-leaders          /events/  301
+/events/school-of-leaders/         /events/  301
+/events/raised-to-deliver-conference   /events/  301
+/events/raised-to-deliver-conference/  /events/  301
+/events/re-encounter-retreat       /events/  301
+/events/re-encounter-retreat/      /events/  301
+/events/feed       /events/  301
+/events/feed/      /events/  301
+
+# Unpublished WP pages (Coming Soon draft, Privacy Policy draft)
+/coming-soon       /  301
+/coming-soon/      /  301
+/privacy-policy    https://hungrygen.com/privacy/  302
+/privacy-policy/   https://hungrygen.com/privacy/  302
+
+# WordPress feeds and misc
+/feed              /  301
+/feed/             /  301
+/comments/feed     /  301
+/comments/feed/    /  301
+/navigation        /  301
+/navigation/       /  301
+/post-sitemap.xml  /sitemap.xml  301
+
+# Old nav-menu targets turned into short links
+/youtube     https://www.youtube.com/@HungryGenSpokane  302
+/youtube/    https://www.youtube.com/@HungryGenSpokane  302
+/instagram   https://www.instagram.com/hungrygenspokane/  302
+/instagram/  https://www.instagram.com/hungrygenspokane/  302
+
+# WordPress attachment pages (top-level slugs)
+/ico                     /  301
+/ico/                    /  301
+/ico/ico-2               /  301
+/ico/ico-2/              /  301
+/our-pastors             /who-we-are/  301
+/our-pastors/            /who-we-are/  301
+/logo-simple             /  301
+/logo-simple/            /  301
+/hungrygen_web_logo-2    /  301
+/hungrygen_web_logo-2/   /  301
+/seo                     /  301
+/seo/                    /  301
+/untitled-design         /  301
+/untitled-design/        /  301
+/untitled-design-2       /  301
+/untitled-design-2/      /  301
+/untitled-design-3       /  301
+/untitled-design-3/      /  301
+
+# ---------------------------------------------------------------------------
+# Dynamic rules (keep after all static rules, per Pages docs)
+# ---------------------------------------------------------------------------
+# Any other old WordPress single-event slug under /event/ (e.g.
+# /event/revival-night-2025-aug/, already 404 on the live site) -> archive.
+# /event and /event/ stay as static rules above. Does not match /events/.
+/event/*    /events/  301
+
+# Launch additions (dynamic): MEC taxonomies, homepage attachment pages
+# (/homepage/hg-spokane-00001/ ... 00045/), and old uploaded media URLs.
+/mec-category/*      /events/  301
+/mec-location/*      /events/  301
+/homepage/*          /  301
+/wp-content/uploads/*  /  301
