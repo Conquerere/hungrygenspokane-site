@@ -26,6 +26,7 @@
       "endTime": "20:00",
       "location": "1222 S McDonald Rd, Spokane Valley, WA 99216",
       "exceptions": [
+        "2026-12-18",
         "2026-12-25"
       ],
       "list": true,
